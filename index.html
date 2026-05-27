@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mermeladas Milo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:#fffaf1;
+  color:#3d2b1f;
+}
+
+/* NAVBAR */
+
+nav{
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff8e7;
+  position:fixed;
+  top:0;
+  z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.logo{
+  font-size:34px;
+  font-family:'Playfair Display', serif;
+  color:#5e2c04;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#5e2c04;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav ul li a:hover{
+  color:#c94c4c;
+}
+
+/* HERO */
+
+.hero{
+  width:100%;
+  height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+  url('https://png.pngtree.com/thumb_back/fh260/background/20240914/pngtree-raspberry-jam-with-berry-on-light-background-homemade-banner-menu-recipe-image_16204281.jpg');
+
+  background-size:cover;
+  background-position:center;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content h1{
+  color:white;
+  font-size:75px;
+  font-family:'Playfair Display', serif;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  color:white;
+  font-size:24px;
+  margin-bottom:35px;
+}
+
+.btn{
+  display:inline-block;
+  padding:15px 35px;
+  background:#f4c542;
+  color:#3d2b1f;
+  text-decoration:none;
+  border-radius:40px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:#ffda66;
+}
+
+/* TITULOS */
+
+.section-title{
+  text-align:center;
+  font-size:55px;
+  margin-bottom:60px;
+  font-family:'Playfair Display', serif;
+  color:#5e2c04;
+}
+
+section{
+  padding:110px 8%;
+}
+
+/* PRODUCTOS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+.card img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+  text-align:center;
+}
+
+.card-content h3{
+  font-size:30px;
+  margin-bottom:10px;
+  color:#5e2c04;
+}
+
+.price{
+  color:#c94c4c;
+  font-size:24px;
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+.stars{
+  color:gold;
+  margin-bottom:20px;
+  font-size:18px;
+}
+
+.card button{
+  padding:13px 25px;
+  border:none;
+  border-radius:30px;
+  background:#f4c542;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.card button:hover{
+  background:#ffda66;
+}
+
+/* ABOUT */
+
+.about{
+  background:#fff8e7;
+}
+
+.about-container{
+  display:flex;
+  align-items:center;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.about img{
+  width:420px;
+  border-radius:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.about-text{
+  flex:1;
+}
+
+.about-text h2{
+  font-size:60px;
+  margin-bottom:20px;
+  font-family:'Playfair Display', serif;
+}
+
+.about-text p{
+  font-size:20px;
+  line-height:1.8;
+}
+
+/* OPINIONES */
+
+.review-boxes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.review{
+  background:#fff8e7;
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.review h4{
+  margin-top:15px;
+  color:#5e2c04;
+}
+
+/* FOOTER */
+
+footer{
+  background:#5e2c04;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* CARRITO */
+
+.cart-icon{
+  position:fixed;
+  top:100px;
+  right:30px;
+  background:#f4c542;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:28px;
+  cursor:pointer;
+  z-index:1000;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.cart-icon span{
+  position:absolute;
+  top:5px;
+  right:10px;
+  background:#c94c4c;
+  color:white;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  font-size:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.cart{
+  position:fixed;
+  top:0;
+  right:-400px;
+  width:350px;
+  height:100vh;
+  background:white;
+  box-shadow:-5px 0 20px rgba(0,0,0,.2);
+  padding:30px;
+  transition:.4s;
+  z-index:2000;
+  overflow-y:auto;
+}
+
+.cart.active{
+  right:0;
+}
+
+.cart h2{
+  margin-bottom:30px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+  border-bottom:1px solid #ddd;
+  padding-bottom:10px;
+}
+
+.buy-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background:#5e2c04;
+  color:white;
+  font-size:17px;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .hero-content h1{
+    font-size:50px;
+  }
+
+  nav{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  nav ul{
+    gap:15px;
+  }
+
+  .about-container{
+    flex-direction:column;
+  }
+
+  .about img{
+    width:100%;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+🍓 Milo
+</div>
+
+<ul>
+
+<li><a href="#">Inicio</a></li>
+
+<li><a href="#productos">Catálogo</a></li>
+
+<li><a href="#about">Nosotros</a></li>
+
+</ul>
+
+</nav>
+
+<!-- CARRITO -->
+
+<div class="cart-icon" onclick="toggleCart()">
+
+🛒
+
+<span id="cart-count">0</span>
+
+</div>
+
+<div class="cart" id="cart">
+ 
+<h2>Tu carrito</h2>
+
+<div id="cart-items"></div>
+
+<h3>Total: $<span id="total">0</span> MXN</h3>
+
+<button class="buy-btn" onclick="buyNow()">
+Finalizar compra
+</button>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Mermeladas Artesanales</h1>
+
+<p>
+Hechas con fruta natural y mucho amor.
+</p>
+
+<a href="#productos" class="btn">
+Comprar ahora
+</a>
+
+</div>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<section id="productos">
+
+<h2 class="section-title">
+Nuestro catálogo
+</h2>
+
+<div class="cards">
+
+<!-- PRODUCTO 1 -->
+
+<div class="card">
+
+<img src="fresa.jpeg">
+
+<div class="card-content">
+
+<h3>Fresa</h3>
+
+<div class="price">$130 MXN</div>
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<button onclick="addToCart('Fresa',130)">
+Agregar al carrito
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCTO 2 -->
+
+<div class="card">
+
+<img src="frutosr.jpeg">
+
+<div class="card-content">
+
+<h3>Frutos Rojos</h3>
+
+<div class="price">$130 MXN</div>
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<button onclick="addToCart('Frutos Rojos',130)">
+Agregar al carrito
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCTO 3 -->
+
+<div class="card">
+
+<img src="maracuya.jpeg">
+
+<div class="card-content">
+
+<h3>Maracuyá</h3>
+
+<div class="price">$130 MXN</div>
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<button onclick="addToCart('Maracuyá',130)">
+Agregar al carrito
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SOBRE NOSOTROS -->
+
+<section class="about" id="about">
+
+<div class="about-container">
+
+<img src="https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?q=80&w=900&auto=format&fit=crop">
+
+<div class="about-text">
+
+<h2>Sobre nosotros</h2>
+
+<p>
+
+En Mermeladas Milo elaboramos productos artesanales
+utilizando ingredientes naturales y recetas caseras.
+Nuestro objetivo es ofrecer sabores auténticos,
+sin conservadores artificiales y con una calidad
+que haga sentir cada desayuno especial.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- OPINIONES -->
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Mermeladas Milo 🍓</h2>
+
+<p>WhatsApp: 5523197872</p>
+
+<p>Instagram: @mermeladasmilo</p>
+
+<p>© 2026 Todos los derechos reservados</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = [];
+
+let total = 0;
+
+function addToCart(name, price){
+
+  cart.push({
+    name:name,
+    price:price
+  });
+
+  total += price;
+
+  updateCart();
+
+}
+
+function updateCart(){
+
+  const cartItems = document.getElementById("cart-items");
+
+  cartItems.innerHTML = "";
+
+  cart.forEach(item => {
+
+    cartItems.innerHTML += `
+
+      <div class="cart-item">
+
+        <p>${item.name}</p>
+
+        <p>$${item.price}</p>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("total").innerText = total;
+
+  document.getElementById("cart-count").innerText = cart.length;
+
+}
+
+function toggleCart(){
+
+  document.getElementById("cart").classList.toggle("active");
+
+}
+
+function buyNow(){
+
+  if(cart.length === 0){
+
+    alert("Tu carrito está vacío");
+
+    return;
+
+  }
+
+  let message = "Hola, quiero comprar:%0A";
+
+  cart.forEach(item => {
+
+    message += `- ${item.name} ($${item.price})%0A`;
+
+  });
+
+  message += `%0ATotal: $${total} MXN`;
+
+  window.open(`https://wa.me/5523197872?text=${message}`);
+
+}
+
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
